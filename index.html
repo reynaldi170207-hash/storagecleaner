@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Storage Scanner</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>My Storage Scanner</h1>
+    <p class="subtitle">Optimalkan penyimpanan komputer Anda</p>
+
+    <div id="homePage">
+        <button class="btn" onclick="showScanner()">Mulai Pembersihan</button>
+        <button class="btn" onclick="showTutorial()">Cara Penggunaan</button>
+    </div>
+
+    <div id="tutorial" class="hidden">
+        <h2>Cara Menggunakan</h2>
+        <ol>
+            <li>Download scanner.exe</li>
+            <li>Jalankan scanner.exe → hasil scan JSON dibuat</li>
+            <li>Kembali ke website → Upload scan_result.json</li>
+            <li>Pilih file besar / sampah → klik "Clean Selected Files"</li>
+            <li>Scanner.exe akan membaca JSON & hapus file</li>
+        </ol>
+        <button class="btn" onclick="showHome()">Kembali</button>
+    </div>
+
+  <div id="scanner" class="hidden">
+    <button class="btn" onclick="downloadScanner()">Download Scanner</button>
+    <button class="btn" onclick="downloadCleaner()">Download Cleaner</button>
+    <input type="file" id="jsonFile" accept=".json">
+    <button class="btn" onclick="loadScanResult()">Tampilkan Hasil</button>
+    <div id="result" class="result"></div>
+    <canvas id="lineChart" width="400" height="200"></canvas>
+    <div id="dsdtBox"></div>
+    <button id="cleanBtn" class="btn" style="display:none;" onclick="runCleaner()">Clean Selected Files</button>
+</div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
